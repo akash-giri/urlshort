@@ -37,8 +37,14 @@ public class UrlShortenerService {
 
     private String extractDomain(String url) {
         try {
-            String host = new URI(url).getHost();
-            return (host != null && host.startsWith("www.")) ? host.substring(4) : host;
+            URI uri = new URI(url);
+            String host = uri.getHost();
+
+            // Handle null host (invalid URLs)
+            if (host == null) {
+                return "invalid.domain";
+            }
+            return host.startsWith("www.") ? host.substring(4) : host;
         } catch (URISyntaxException e) {
             return "invalid.domain";
         }

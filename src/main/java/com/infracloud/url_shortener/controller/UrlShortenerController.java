@@ -24,6 +24,12 @@ public class UrlShortenerController {
         return ResponseEntity.ok(new ShortenResponse("http://localhost:8080/" + code));
     }
 
+    @PostMapping("/blacklist")
+    public ResponseEntity<String> blackList(@RequestBody String domain){
+        service.blacklistDomain(domain);
+        return ResponseEntity.ok("Domain "+ domain + "has been blacklisted");
+    }
+
     // Redirection API
     @GetMapping("/{code}")
     public void redirect(@PathVariable String code, HttpServletResponse response) throws IOException {
